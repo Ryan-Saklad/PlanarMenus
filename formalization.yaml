@@ -1,0 +1,330 @@
+version: v0.4
+
+project:
+  name: "How Many Menus Determine a Ranking Distribution?"
+  description: >-
+    Each respondent chooses a favorite from one menu of known planar alternatives ranked by
+    projection onto a random direction with almost surely strict scores. We establish that for
+    n ≥ 4 the exact worst-case number of whole menus whose choice probabilities determine the
+    entire ranking distribution is ⌈n²/2⌉ (1 for n = 2, 4 for n = 3): pairs and triples attain
+    the bound for every configuration (including parallel chords and collinearities) and every
+    measurable strict-score population, while strictly convex nonparallel configurations (such as
+    the dyadic parabola (2^i, 4^i)) require at least this many even for adaptive designs of
+    unrestricted menu size. We prove the sector representation and binary/ternary arc reduction,
+    characterize identification from arbitrary scalar reports by report-graph connectivity and
+    kernel dimension c - 1, determine the exact scalar cost 2m - 1 (with an anchored diameter-≤ 9
+    design), characterize universal configuration-independent lists of pairs and triples and
+    their exact minimum size B + ⌈(B - 1)/2⌉ (B = C(n, 2), using the connected covering number of
+    Chappelon et al. 2015), prove sharp shortest-path prediction error d_G(u, v) ε and exact
+    clipped total-variation error moduli min(1, C(G) ε) (with m ≤ C(G) ≤ 3m, consecutive distance
+    ≤ 3, diameter ≤ 4, convex diameter 4, and four-point dyadic sharpness for all pairs and
+    triples), and specialize difference-constraint shortest paths (Dechter, Meiri, and Pearl
+    1991) to obtain sharp probability intervals from incomplete or imprecise tables.
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, econ.TH, math.ST, math.PR]
+  msc2020: [91B14, 05C40, 52C30]
+
+sources:
+  - title: "How Many Menus Determine a Ranking Distribution?"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical results and Lean 4 formalization establishing the exact worst-case
+      whole-menu budget ⌈n²/2⌉ (Theorem 1, Lemmas 5 and 6), planar sector representation and arc
+      reduction (Lemma 2), report-graph connectivity and kernel-dimension characterization
+      (Theorem 3), exact scalar cost 2m - 1 with anchored diameter-≤ 9 design (Corollary 4),
+      universal pair-and-triple survey characterization and minimum size (Theorem 7; the underlying
+      connected covering count ⌈(B - 1)/2⌉ is due to Chappelon et al. 2015, Theorem 3.2), sharp
+      shortest-path prediction error (Theorem 8), exact clipped TV error modulus and all-pairs-
+      and-triples diameter/sharpness bounds (Proposition 9), and planar interval feasibility and
+      bounds (Corollary 10; applying the difference-constraint method of Dechter, Meiri, and
+      Pearl 1991).
+  - title: "Connected covering numbers"
+    authors:
+      - Jonathan Chappelon
+      - Kolja Knauer
+      - Luis Pedro Montejano
+      - Jorge Luis Ramírez Alfonsín
+    id: "Journal of Combinatorial Designs 23:534-549, 2015 (DOI: 10.1002/jcd.21425; arXiv:1306.5636)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proves (Theorem 3.2) the exact minimum connected (n, 3, 2)-covering number ⌈(C(n, 2) - 1)/2⌉
+      for n ≥ 3, which supplies the triple count in Theorem 7 (independently verified in Lean via
+      a four-label induction).
+  - title: "Connected coverings and an application to oriented matroids"
+    authors:
+      - David Forge
+      - Jorge Luis Ramírez Alfonsín
+    id: "Discrete Mathematics 187:109-121, 1998 (DOI: 10.1016/S0012-365X(97)00246-X)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the connected covering problem for pairs by triples used in Theorem 7."
+  - title: "Temporal constraint networks"
+    authors:
+      - Rina Dechter
+      - Itay Meiri
+      - Judea Pearl
+    id: "Artificial Intelligence 49:61-95, 1991 (DOI: 10.1016/0004-3702(91)90006-6)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical difference-constraint feasibility and shortest-path interval characterization (Theorems 3.1 and 3.3, Corollary 3.5) applied to cyclic cumulative masses in Corollary 10."
+  - title: "Cyclic scheduling via integer programs with circular ones"
+    authors:
+      - John J. Bartholdi III
+      - James B. Orlin
+      - H. Donald Ratliff
+    id: "Operations Research 28(5):1074-1085, 1980 (DOI: 10.1287/opre.28.5.1074)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Cumulative incidence-matrix transformation for circular-ones systems used in Theorem 3 (with Eisenbrand, Oriolo, Stauffer, and Ventura, Combinatorica 28:45-67, 2008, §3, Eq. (6))."
+  - title: "The stable set polytope of quasi-line graphs"
+    authors:
+      - Friedrich Eisenbrand
+      - Gianpaolo Oriolo
+      - Gautier Stauffer
+      - Paolo Ventura
+    id: "Combinatorica 28:45-67, 2008 (DOI: 10.1007/s00493-008-2244-x)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Displays the unimodular cumulative change of variables (§3, Eq. (6)) underlying the report-graph analysis in Theorem 3."
+  - title: "On the combinatorial classification of nondegenerate configurations in the plane"
+    authors:
+      - Jacob E. Goodman
+      - Richard Pollack
+    id: "Journal of Combinatorial Theory, Series A 29:220-235, 1980 (DOI: 10.1016/0097-3165(80)90011-4)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Circular sequences for planar projections (§2), generalized to coincident switches in Felsner and Goodman (Handbook of Discrete and Computational Geometry, 3rd ed., Ch. 5, 2017)."
+  - title: "Covering the edges of a complete geometric graph with convex polygons"
+    authors:
+      - Rom Pinchasi
+      - Oren Yerushalmi
+    id: "Discrete & Computational Geometry 72:957-974, 2024 (DOI: 10.1007/s00454-023-00548-3)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Closest geometric covering comparison: studies covering undirected segments of a point set with convex polygons without directed orientation or connectivity requirements."
+  - title: "Vertex-critical graphs far from edge-criticality"
+    authors:
+      - Anders Martinsson
+      - Raphael Steiner
+    id: "Combinatorics, Probability and Computing 34:151-157, 2025 (DOI: 10.1017/S0963548324000324)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Records the standard connected-hypergraph size inequality (Observation 2.4) generalized with forward-gap weights in Lemma 5."
+  - title: "Single-crossing random utility models"
+    authors:
+      - Jose Apesteguia
+      - Miguel A. Ballester
+      - Jay Lu
+    id: "Econometrica 85(2):661-674, 2017 (DOI: 10.3982/ECTA14230)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proves binary identification for single-crossing random utility models (Proposition 1), corresponding to a single half-turn of the planar circle (with Apesteguia and Ballester, JET 211:105674, 2023; Petri, GEB 138:311-320, 2023)."
+  - title: "Identification in the random utility model"
+    authors:
+      - Christopher Turansick
+    id: "Journal of Economic Theory 203:105489, 2022 (DOI: 10.1016/j.jet.2022.105489; arXiv:2102.05570)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Characterizes identification in unrestricted random utility models and reproduces Fishburn's four-alternative ambiguity (Example 1; see also Barberà and Pattanaik, Econometrica 54:707-715, 1986; Fishburn 1998, Ch. 7)."
+  - title: "The limits of identification in discrete choice"
+    authors:
+      - Christopher P. Chambers
+      - Christopher Turansick
+    id: "Games and Economic Behavior 150:537-551, 2025 (DOI: 10.1016/j.geb.2025.02.006)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies identifying preference domains (with Turansick, arXiv:2610.20441v1, 2026; Caradonna and Turansick, arXiv:2602.19950v1, 2026)."
+  - title: "Random orderings and stochastic theories of responses"
+    authors:
+      - H. D. Block
+      - Jacob Marschak
+    id: "Contributions to Probability and Statistics, Stanford Univ. Press, pp. 97-132, 1960"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Foundational random utility framework (with Falmagne, JMP 18:52-72, 1978; Fiorini, JMP 48:80-82, 2004; McFadden and Richter 1990; Kitamura and Stoye, Econometrica 86:1883-1909, 2018)."
+  - title: "Voting in two-crossing elections"
+    authors:
+      - Andrei Constantinescu
+      - Roger Wattenhofer
+    id: "IJCAI 2022, pp. 208-214 (DOI: 10.24963/ijcai.2022/30)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Circular-interval pairwise structure (Lemma 1) closely related to the planar circle of ranking sectors."
+  - title: "Discrete choice, permutations, and reconstruction"
+    authors:
+      - Flavio Chierichetti
+      - Ravi Kumar
+      - Andrew Tomkins
+    id: "SODA 2018, pp. 576-586 (DOI: 10.1137/1.9781611975031.38)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Reconstruction from choice oracles (with Chierichetti, Giacchini, Kumar, Panconesi, and Tomkins, NeurIPS 37:105864-105886, 2024; Kumar, arXiv:2610.10207, 2026; Dutta, Masatlioglu, and Mu, SSRN 6177358, 2026)."
+  - title: "Predicting linked choices from small menus"
+    authors:
+      - J. Nunley
+    id: "Hexagon 2612.05513v1, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies menu sizes for predicting linked choices under unrestricted ranking laws (Theorems 1 and 10). The opening table adapts Nunley's presentation of Fishburn's example in Section 1."
+  - title: "Chemins et circuits hamiltoniens des graphes complets"
+    authors:
+      - Paul Camion
+    id: "Comptes rendus de l'Académie des sciences, Paris 249:2151-2152, 1959 (MR0122735)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Vertex-insertion step (as in M. DeVos, Math 345 notes, Theorem 5.13) combined with the rank-two Grassmann-Plücker relation (F. Lazarus 2020, Theorem 1.1, Eq. (2)) in the Lean proof of interior-point insertion."
+  - title: "Which step broke the agent? What we can still say when the log or the randomness changes"
+    authors:
+      - Ryan Saklad
+    id: "Hexagon 2612.06816v2, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "Prior work noting parity-based menu nonuniqueness (Broder and Mitzenmacher, RSA 18:18-30, 2001, Theorem 4). See also Franchi and Vsemirnov on min-wise independent groups (EJC 24:855-875, 2003)."
+
+related_formalizations:
+  - id: "https://github.com/Arthur742Ramos/falmagne-block-marschak-lean/tree/e6078b9b11af9010386207890fb79b792617e65e"
+    relationship: independent
+    note: >-
+      Arthur Ramos formalized Falmagne-Block-Marschak representation for unrestricted complete
+      menus in Lean (EconomicsNextProof/Falmagne.lean). This repository is developed
+      independently on Mathlib with no copied or vendored external Lean code.
+  - id: "https://github.com/Ryan-Saklad/WhichStep/blob/094cda3082bed1192129ca1766a666bcdb622c9c/WhichStep/Basic/Choice.lean"
+    relationship: independent
+    note: >-
+      Prior Lean 4 formalization by Ryan Saklad (WhichStep) establishing unrestricted parity
+      menu nonuniqueness (rankParityMenuAmbiguity); Challenge.lean here imports only Mathlib.
+
+status:
+  scope: >-
+    Challenge.lean states all eleven formal theorems covering every numbered result in the
+    manuscript using only Mathlib imports: whole-menu upper and adaptive lower bounds with the
+    dyadic parabola witness (Theorem 1), sector representation and measure realization
+    (Lemma 2), report-graph connectivity, disjoint witnesses, and kernel dimension (Theorem 3),
+    exact scalar cost and anchored diameter-≤ 9 design (Corollary 4), forward-gap lower bound
+    (Lemma 5), explicit cyclic convex design (Lemma 6), universal pair-and-triple
+    characterization and minimum size (Theorem 7), sharp shortest-path prediction error
+    (Theorem 8), exact clipped TV error modulus and all-pairs-and-triples diameter/sharpness
+    bounds (Proposition 9), and difference-constraint feasibility and sharp intervals
+    (Corollary 10).
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Most arguments, Lean 4 proofs, and exposition were produced by Claude Opus 5.6,
+    GPT 6.3 Astra, and Gemini 4 Neon under Ryan Saklad's direction.
+
+fidelity:
+  divergences: >-
+    In Corollary 10 (sharp_interval_bounds), the difference-constraint graph includes redundant
+    reverse-arc nonnegativity edges on every pair of rays; their lengths equal sums of
+    consecutive single-sector edges so feasibility and shortest paths agree identically. In
+    Theorem 7 (universal_small_menus), the Lean proof verifies the cited connected covering
+    number ⌊B/2⌋ = ⌈(B - 1)/2⌉ (for B = C(n, 2) ≥ 1) via a four-label induction. In
+    Theorem 1 (whole_menu_upper), the interior-point cyclic ordering uses determinant signs via
+    the rank-two Grassmann-Plücker relation and tournament vertex insertion rather than polar
+    angles. The opening four-alternative Fishburn example and the 3D counterexample in Section 5
+    are given in manuscript prose.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: PlanarMenus.Main
+  statements:
+    - source: "Theorem 1 (Whole menus — upper bound)"
+      lean: PlanarMenus.Main.whole_menu_upper
+      module: Solution
+      status: proved
+      note: "For n ≥ 2 and any injective F : Fin n → ℝ × ℝ, a fixed list of at most minimumWholeMenuCost n pairs and triples identifies every measurable strict-score ranking law."
+    - source: "Theorem 1 (Whole menus — adaptive lower bound and dyadic parabola)"
+      lean: PlanarMenus.Main.whole_menu_adaptive_lower
+      module: Solution
+      status: proved
+      note: "Any adaptive query tree of unrestricted menu sizes separating interior sector laws on a strictly convex nonparallel configuration uses at least minimumWholeMenuCost n queries on every interior law; dyadicParabola n satisfies all hypotheses."
+    - source: "Lemma 2 (Sector representation)"
+      lean: PlanarMenus.Main.sector_representation
+      module: Solution
+      status: proved
+      note: "2m sectors biject with strict direction patterns, parallel chords share cuts, every nonempty winner event on a nonsingleton menu reduces to a binary or ternary arc, and measurable strict-score laws transfer bijectively with finite sector laws."
+    - source: "Theorem 3 (Identification from arbitrary reports)"
+      lean: PlanarMenus.Main.graph_identification_criterion
+      module: Solution
+      status: proved
+      note: "Report-graph connectivity characterizes identification over both Borel probability measures on ℝ × ℝ and finite sector vectors; disconnection produces disjoint-support counterexamples; kernel dimension plus 1 equals the number of connected components."
+    - source: "Corollary 4 (Exact scalar cost)"
+      lean: PlanarMenus.Main.exact_scalar_cost
+      module: Solution
+      status: proved
+      note: "Every adaptive scalar protocol separating interior laws uses at least N - 1 queries on every interior law; m binary plus m - 1 anchored ternary reports (total 2m - 1) identify all sector laws with graph diameter at most 9."
+    - source: "Lemma 5 (Cost of connectivity)"
+      lean: PlanarMenus.Main.cost_of_connectivity
+      module: Solution
+      status: proved
+      note: "L cliques on n(n - 1) directed polygon rays, each with total forward gap weight at most n, satisfy n²(n - 1) ≤ 2((n - 1) L + 1) and L ≥ minimumWholeMenuCost n."
+    - source: "Lemma 6 (Pairs and triangles)"
+      lean: PlanarMenus.Main.convex_pairs_and_triangles
+      module: Solution
+      status: proved
+      note: "Explicit cyclicMenuDesign n has exact size minimumWholeMenuCost n, uses only pairs and triples, and connects all n(n - 1) directed polygon boundary rays."
+    - source: "Theorem 7 (Universal lists of small menus)"
+      lean: PlanarMenus.Main.universal_small_menus
+      module: Solution
+      status: proved
+      note: "A pair-and-triple list identifies every planar configuration iff it contains all B = C(n, 2) pairs and its triples form a connected covering of the pairs, with exact minimum size B + ⌊B/2⌋ (connected covering count due to Chappelon et al. 2015, Theorem 3.2)."
+    - source: "Theorem 8 (Sharp error for one prediction)"
+      lean: PlanarMenus.Main.sharp_prediction_error
+      module: Solution
+      status: proved
+      note: "For connected report graph G and target arc [x, y), error ≤ ε on observed arcs implies target error ≤ d_G(x, y) ε, attained for every fixed interior law p and all sufficiently small ε > 0."
+    - source: "Proposition 9 (Error for the whole ranking law)"
+      lean: PlanarMenus.Main.whole_law_tv_error
+      module: Solution
+      status: proved
+      note: "Exact clipped TV modulus min(1, C(G) ε) with N/2 ≤ C(G) ≤ (1/2) ∑ d_G(x, next(x)); for all pairs and triples, m ≤ C(G) ≤ 3m, consecutive distance ≤ 3, diameter ≤ 4, unchanged with all larger menus; diameter 4 on every convex nonparallel n ≥ 4 configuration; joint attainment of distances 3 and 4 on dyadicParabola 4."
+    - source: "Corollary 10 (Sharp bounds from one table)"
+      lean: PlanarMenus.Main.sharp_interval_bounds
+      module: Solution
+      status: proved
+      note: "Feasibility of an arbitrary interval table of scalar winner reports is equivalent to empty arcs permitting 0 and nonnegative short closed walks in the difference-constraint graph, with sharp probability range [b_{xy} - D(y, x), b_{xy} + D(x, y)] (applying Dechter, Meiri, and Pearl 1991)."

@@ -1,0 +1,20 @@
+name = "planar_menus"
+version = "0.1.0"
+description = "Exact whole-menu, scalar, and universal menu counts, graph connectivity identification, shortest-path prediction error, total-variation error moduli, and difference-constraint interval bounds for planar linear-score ranking laws"
+keywords = ["random utility", "discrete choice", "planar geometry", "ranking identification", "connected coverings", "difference constraints"]
+license = "Apache-2.0"
+defaultTargets = ["PlanarMenus", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "PlanarMenus"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

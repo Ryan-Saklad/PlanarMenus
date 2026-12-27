@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlanarMenus.Main.whole_menu_upper",
+    "PlanarMenus.Main.whole_menu_adaptive_lower",
+    "PlanarMenus.Main.sector_representation",
+    "PlanarMenus.Main.graph_identification_criterion",
+    "PlanarMenus.Main.exact_scalar_cost",
+    "PlanarMenus.Main.cost_of_connectivity",
+    "PlanarMenus.Main.convex_pairs_and_triangles",
+    "PlanarMenus.Main.universal_small_menus",
+    "PlanarMenus.Main.sharp_prediction_error",
+    "PlanarMenus.Main.whole_law_tv_error",
+    "PlanarMenus.Main.sharp_interval_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
